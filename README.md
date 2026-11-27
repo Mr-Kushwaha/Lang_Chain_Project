@@ -74,3 +74,28 @@ Opensource models does not capable to give the structured output. we can achive 
 OutputParser: it is a some class in langchain with the help of this we can convert rae llm responce to so. Thy ensure consistency, validation, and esae of use in application.
 
 1. StrOutputParser
+
+
+LangChain(for making connections and chatting with different companies llms)
+for making llm applications we follow below set of instructions and LandChain help us to do this efficiently with minimal code
+
+let suppose we have to made a pdf reader llm app so we follow below process:
+pdf load -> splits it's text into chunks -> generate embedings(like give some number to each word) -> vector(store in vector db for answering user's query) -> retrival(make embedings of user quest and do samentic search on vector db to answer the query) -> LLM -> parse
+
+using chains we can merge the above steps in this we have to give llm and user promt and get the output
+
+in langchain there are too many inbuild chains which cause the heaviy database and difficult to learn.
+
+Initially, in langchain all the component are not connected with each other seamlessly suppose if we have to connect LLM and prompt we have to call them separately and then we have to write some functions to connect their output, both component have different interface, and same for retrival also. so for every use case we have to write coustom code. so, langchain developer decided to rewrite the whole logic so they develope a class called runnables.
+
+Runnable: input -> process -> output
+it have commaon interface like invoke()#process single input , batch() #process multiple input, stream()
+all runnable have commaon interface so we can connect each other and one runnable to any other runnable.
+runnable is like legoblocks we can connect one legoblocks to any other legoblocks.
+
+Some Types Pf Runnables:
+Sequential Runnable(LCEL langch expression langauge: |), 
+Parallel runnable, 
+PassThrough Runnable: it simply return the input as output without modifying it,
+Runnable Lambda: to implement the coustom login in a workflow or any runnable chain
+RunnableBranch: use for conditional logic
